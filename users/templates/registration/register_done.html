@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+    <h1>Welcome {{ new_user.first_name }}!</h1>
+    <p>Your account has been successfully created.</p>
+    <p>Next steps:
+        <ul>
+            <li><a href="{% url 'login' %}">Log in</a></li>
+            <li>After logging in, go to <a href="{% url 'edit' %}">edit your profile</a> to choose your role so future logins send you to the correct dashboard.</li>
+        </ul>
+    </p>
+{% endblock %}

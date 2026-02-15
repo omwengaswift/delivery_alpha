@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% load static %}
+{% block content %}
+<h1>Dashboard</h1>
+{# Guard access to images_created in case the project doesn't define it on the User model #}
+{% if request.user.images_created %}
+    {% with total_images_created=request.user.images_created.count %}
+    <p>
+        Welcome to your dashboard. You have bookmarked {{ total_images_created }} 
+        image{{ total_images_created|pluralize }}.
+    </p>
+    {% endwith %}
+{% else %}
+    <p>Welcome to your dashboard.</p>
+{% endif %}
+{# Bookmarklet removed — not used in this project template set #}
+<p>
+    You can also <a href="{% url "edit" %}">edit your profile</a>
+     or <a href="{% url "password_change" %}">change your password</a>.
+</p>
+{% endblock %}

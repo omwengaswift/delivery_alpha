@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Customer Dashboard{% endblock %}
+{% block content %}
+<h1>Customer Dashboard</h1>
+<p>Welcome, {{ user.get_full_name|default:user.username }}. This is the customer dashboard.</p>
+{% endblock %}

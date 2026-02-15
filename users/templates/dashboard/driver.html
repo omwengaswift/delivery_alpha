@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Driver Dashboard{% endblock %}
+{% block content %}
+<h1>Driver Dashboard</h1>
+<p>Welcome, {{ user.get_full_name|default:user.username }}. This is the driver dashboard.</p>
+{% endblock %}

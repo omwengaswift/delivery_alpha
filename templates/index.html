@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - SwiftDelivery{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <h1>Welcome to SwiftDelivery</h1>
+    <p>This is a minimal homepage. Use the links below to get started.</p>
+
+    {% if user.is_authenticated %}
+      <p>Go to your <a href="{% url 'dashboard' %}">Dashboard</a> or <a href="{% url 'edit' %}">Edit your profile</a>.</p>
+      <form action="{% url 'logout' %}" method="post" style="display:inline">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+      </form>
+    {% else %}
+      <p>
+        <a href="{% url 'login' %}">Login</a> •
+        <a href="{% url 'register' %}">Register</a>
+      </p>
+    {% endif %}
+
+  </div>
+{% endblock %}

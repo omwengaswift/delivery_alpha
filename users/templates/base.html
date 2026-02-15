@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{% block title %}{% endblock %}</title>
+  <link href="{% static "css/base.css" %}" rel="stylesheet">
+</head>
+<body>
+  <div id="header">
+    <nav>
+      <a href="/">SwiftDelivery</a>
+      {% if user.is_authenticated %}
+        | <a href="{% url 'dashboard' %}">Dashboard</a>
+        | <a href="{% url 'edit' %}">Edit profile</a>
+        | <form action="{% url 'logout' %}" method="post" style="display:inline">
+            {% csrf_token %}
+            <button type="submit" style="background:none;border:0;padding:0;color:#00f;cursor:pointer;">Logout</button>
+          </form>
+      {% else %}
+        | <a href="{% url 'login' %}">Login</a>
+        | <a href="{% url 'register' %}">Register</a>
+      {% endif %}
+    </nav>
+  </div>
+  <div id="content">
+    {% block content %}
+    {% endblock %}
+  </div>
+</body>
+</html>
